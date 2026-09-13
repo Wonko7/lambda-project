@@ -341,7 +341,8 @@ provide an incremental search that moves all fake cursors in sync.")
         emacs-desktop-environment
         emacs-zathura-sync-theme
         ;; (@ (divya-lambda packages emacs-xyz) emacs-reader)
-        emacs-reader
+        ;; emacs-reader
+        emacs-pdf-tools
 
         ;; comms
         emacs-ement

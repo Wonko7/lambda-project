@@ -136,6 +136,8 @@
         gnus-summary-mode-hook
         gnus-group-mode-hook
         reader-mode-hook
+        doc-view-mode-hook
+        pdf-view-mode-hook
         org-timegrid-mode-hook))
 
 (column-number-mode)
@@ -796,6 +798,11 @@
 ;; [2026-09-03 Thu 17:08] not ready yet:
 ;; https://codeberg.org/MonadicSheep/emacs-reader/issues/62
 ;; (use-package reader)
+(use-package pdf-tools
+  :demand t
+  ;; dark mode is called midnight mode
+  :config
+  (pdf-loader-install)) ;; defered load, so we can demand this.
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; system stuff
