@@ -639,6 +639,12 @@
 (use-package dired-open)
 (use-package dired-collapse)
 
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; speedbar
+
+(use-package speedbar
+  :custom
+  (speedbar-prefer-window t))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; ibuffer
@@ -791,7 +797,8 @@
     "M-T" #'calibredb-set-metadata--title
     "M-c" #'calibredb-set-metadata--comments))
 
-(use-package novel
+(use-package nov
+  :demand t
   :config
   (add-to-list 'auto-mode-alist '("\\.epub\\'" . nov-mode)))
 
