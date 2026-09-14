@@ -33,7 +33,7 @@
  ;; tools
  admin databases version-control file lsof tmux ssh vim bittorrent rust-apps gnupg password-utils moreutils bash disk cpio rsync cryptsetup curl web networking vpn dns hardware certs ntp tls screen
  ;; dev
- android flashing-tools haskell-apps compression commencement pkg-config base gdb m4 maths ocaml libevent tls code node multiprecision sqlite image-viewers matrix wm man)
+ android flashing-tools haskell-apps compression commencement pkg-config base gdb m4 maths ocaml libevent tls code node multiprecision sqlite image-viewers matrix wm man tree-sitter)
 
 ;; FIXME: [2026-06-21 Sun 12:44] tmp borked hash/vbump in guix upstream <--
 (define-public emacs-evil-numbers
@@ -265,6 +265,63 @@ provide an incremental search that moves all fake cursors in sync.")
         ;; maxi passat:
         emacs-org-sql
         emacs-org-ml
+
+        ;; tree-sitter
+        tree-sitter
+        tree-sitter-cli
+        tree-sitter-bash
+        tree-sitter-c
+        ;; tree-sitter-clisp
+        ;; tree-sitter-clojure
+        tree-sitter-cmake
+        ;; tree-sitter-cpp
+        tree-sitter-css
+        tree-sitter-csv
+        tree-sitter-dockerfile
+        ;; tree-sitter-dot
+        tree-sitter-elisp
+        ;; tree-sitter-elixir
+        ;; tree-sitter-elm
+        ;; tree-sitter-erlang
+        ;; tree-sitter-gitcommit
+        ;; tree-sitter-gitignore
+        ;; tree-sitter-go
+        ;; tree-sitter-graphql
+        ;; tree-sitter-haskell
+        tree-sitter-html
+        ;; tree-sitter-java
+        ;; tree-sitter-java-properties
+        tree-sitter-javascript
+        ;; tree-sitter-jsdoc
+        tree-sitter-json
+        tree-sitter-latex
+        ;; tree-sitter-lua
+        ;; tree-sitter-luadoc
+        ;; tree-sitter-lua-patterns
+        tree-sitter-make
+        tree-sitter-markdown
+        tree-sitter-matlab
+        tree-sitter-ocaml
+        tree-sitter-org
+        ;; tree-sitter-pascal
+        tree-sitter-perl
+        ;; tree-sitter-php
+        ;; tree-sitter-phpdoc
+        ;; tree-sitter-plantuml
+        ;; tree-sitter-python
+        ;; tree-sitter-python-manifest
+        ;; tree-sitter-python-requirements
+        ;; tree-sitter-r
+        ;; tree-sitter-racket
+        ;; tree-sitter-ruby
+        ;; tree-sitter-rust
+        ;; tree-sitter-scala
+        tree-sitter-scheme
+        tree-sitter-scss
+        tree-sitter-sql
+        tree-sitter-typescript
+        ;; tree-sitter-udev
+        ;; tree-sitter-xml
 
         ;; completion framework
         emacs-embark
