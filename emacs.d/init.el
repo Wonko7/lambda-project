@@ -322,7 +322,11 @@
 (use-package comint
   :demand t
 
+  :hook (comint-output-filter-functions
+         . comint-truncate-buffer)
+
   :custom
+  (comint-buffer-maximum-size 4096)
   (comint-scroll-to-bottom-on-input t)
   (comint-scroll-to-bottom-on-output t)
   (comint-prompt-read-only t)
