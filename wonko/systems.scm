@@ -342,6 +342,7 @@
         %leaner-desktop-services
       ;; %desktop-services
       ;; (delete gdm-service-type)
+
       (console-font-service-type config => ;; TODO: separate services for highdpi?
                                  (map (lambda (tty)
                                         `(,tty
