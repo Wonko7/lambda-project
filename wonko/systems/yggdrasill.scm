@@ -115,7 +115,7 @@
                        (kmscon-configuration
                          (kmscon kmscon-with-conf)
                          (virtual-terminal tty)
-                         (hardware-acceleration? #t)
+                         (hardware-acceleration? #f) ;; drm_shared: Cannot set drm master
                          (font-size 42))))
             '("tty1" "tty2" "tty3" "tty4" "tty5" "tty6"))
 
