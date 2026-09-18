@@ -59,11 +59,11 @@
 
 (define %media-station-home
   (home-environment
-   (inherit %media-station-home)
-   (services
-    (append
-     machine-home-services
-     %media-station-home-services))))
+    (inherit %media-station-home)
+    (services
+     (append
+      machine-home-services
+      %media-station-home-services))))
 
 (define gentoo-amdgpu-xorg-config
   ;; from https://wiki.gentoo.org/wiki/Lenovo_Thinkpad_T495
@@ -102,12 +102,14 @@
                                                    kmonad-ergodox-config
                                                    kmonad-bullshit-config))))
       ;; X
-      (service slim-service-type (slim-configuration
-                                   (inherit wonko-slim-config)
-                                   (xorg-configuration gentoo-amdgpu-xorg-config)))
-      (service noautostart-slim-service-type (slim-configuration
-                                               (inherit media-station-slim-config)
-                                               (xorg-configuration gentoo-amdgpu-xorg-config)))
+      (service slim-service-type
+               (slim-configuration
+                 (inherit wonko-slim-config)
+                 (xorg-configuration gentoo-amdgpu-xorg-config)))
+      (service noautostart-slim-service-type
+               (slim-configuration
+                 (inherit media-station-slim-config)
+                 (xorg-configuration gentoo-amdgpu-xorg-config)))
       ;; wip
       (service screen-locker-service-type
                (screen-locker-configuration
@@ -121,9 +123,10 @@
                 (static-networking
                   (provision '(static-net-conf))
                   (addresses
-                   (list (network-address
-                           (device "wlan0")
-                           (value (net-peer-ip6-local-address %enterprise-net-peer))))))))
+                   (list
+                    (network-address
+                      (device "wlan0")
+                      (value (net-peer-ip6-local-address %enterprise-net-peer))))))))
       (simple-service 'resolv-service
                       shepherd-root-service-type
                       resolv-service)
