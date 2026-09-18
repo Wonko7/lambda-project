@@ -22,6 +22,7 @@
   #:use-module (wonko services kmonad)
   #:use-module (wonko services networking)
   #:use-module (wonko bootloader grub)
+  #:use-module (wonko packages terminals)
   #:export (%enterprise-os))
 
 (use-package-modules xorg xdisorg)
@@ -141,9 +142,11 @@
       (append
        (map (lambda (tty)
               (service kmscon-service-type
-                       (kmscon-configuration (virtual-terminal tty)
-                                             (hardware-acceleration? #t)
-                                             (font-size 22))))
+                       (kmscon-configuration
+                         (kmscon kmscon-with-conf)
+                         (virtual-terminal tty)
+                         (hardware-acceleration? #t)
+                         (font-size 22))))
             '("tty1" "tty2" "tty3" "tty4" "tty5" "tty6"))
 
        (modify-services %laptop-services
