@@ -20,6 +20,7 @@
   #:use-module (wonko services xorg)
   #:use-module (wonko services kmonad)
   #:use-module (wonko services networking)
+  #:use-module (wonko packages terminals)
   #:export (%yggdrasill-os))
 
 (use-package-modules xorg)
@@ -111,9 +112,11 @@
       (append
        (map (lambda (tty)
               (service kmscon-service-type
-                       (kmscon-configuration (virtual-terminal tty)
-                                             (hardware-acceleration? #t)
-                                             (font-size 42))))
+                       (kmscon-configuration
+                         (kmscon kmscon-with-conf)
+                         (virtual-terminal tty)
+                         (hardware-acceleration? #t)
+                         (font-size 42))))
             '("tty1" "tty2" "tty3" "tty4" "tty5" "tty6"))
 
        (modify-services %laptop-services
