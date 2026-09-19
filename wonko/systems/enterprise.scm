@@ -142,18 +142,7 @@
                       shepherd-root-service-type
                       wan-vpn-service)
 
-      (append
-       (map (lambda (tty)
-              (service kmscon-service-type
-                       (kmscon-configuration
-                         (kmscon kmscon-with-conf)
-                         (virtual-terminal tty)
-                         (hardware-acceleration? #t)
-                         (font-size 22))))
-            '("tty1" "tty2" "tty3" "tty4" "tty5" "tty6"))
-
-       (modify-services %laptop-services
-         (delete mingetty-service-type)))))
+      %laptop-services))
 
     (mapped-devices
      (list (mapped-device
