@@ -8,6 +8,7 @@
   #:use-module (guix utils)
   #:use-module (guix git-download)
   #:use-module (guix hg-download)
+  #:use-module ((guix licenses) #:prefix license:)
   #:use-module (guix build-system gnu)
   #:use-module (guix build-system cmake)
   #:use-module (guix build-system copy)
@@ -62,6 +63,46 @@
      "It provides 2-character motions for quickly (and more accurately) jumping around text, compared to evil's built-in f/F/t/T motions, incrementally highlighting candidate targets as you type.")
     (license (@ (guix licenses) gpl3+))))
 
+(define-public emacs-doom-themes ;; FIXME tmp: until vbump'd in guix
+  (let ((commit "a59202912ad55014e53a685eee6cd94130bdd4fd")
+        ;; 188ab05eefe2bdc46b4464aadb4a52ff9cb42f7f -> current commit in guix
+        (revision "0"))
+    (package
+      (name "emacs-doom-themes")
+      (version (git-version "2.3.0" revision commit))
+      (source (origin
+                (method git-fetch)
+                (uri (git-reference
+                       (url "https://github.com/doomemacs/themes")
+                       (commit commit)))
+                (file-name (git-file-name name version))
+                (sha256
+                 (base32 "1lhhcbfqbpm623h9w2p1j2dg6vxg0nkgljaqn5i4wgxwmai371z4"))))
+      (build-system emacs-build-system)
+      (native-inputs
+       (list emacs-ert-runner))
+      (arguments
+       (list #:modules '((guix build emacs-build-system)
+                         (guix build utils)
+                         (guix build emacs-utils)
+                         (srfi srfi-1))
+             #:phases
+             #~(modify-phases %standard-phases
+                 (add-after 'unpack 'move-themes
+                   (lambda _
+                     ;; Move the source files to the top level, which is in the
+                     ;; EMACSLOADPATH.
+                     (for-each (lambda (f)
+                                 (rename-file f (basename f)))
+                               (append
+                                (find-files "./themes" ".*\\.el$")
+                                (find-files "./extensions" ".*\\.el$"))))))))
+      (synopsis "Wide collection of color themes for Emacs")
+      (description "Emacs-doom-themes contains numerous popular color themes for
+Emacs that integrate with major modes like Org-mode.")
+      (home-page "https://github.com/doomemacs/themes")
+      (license license:expat))))
+
 (define-public emacs-zathura-sync-theme
   (package
     (name "emacs-zathura-sync-theme")
@@ -71,8 +112,8 @@
        (method git-fetch)
        (uri
         (git-reference
-         (url "https://github.com/amolv06/zathura-sync-theme")
-         (commit "92296ec6c8f63d8a13db15039a4694cd2318532e")))
+          (url "https://github.com/amolv06/zathura-sync-theme")
+          (commit "92296ec6c8f63d8a13db15039a4694cd2318532e")))
        (sha256
         (base32 "1n1g7vaysb725abyvdimhs09zkhxm8zrpva8bds7w5afajlzszmb"))))
     (build-system emacs-build-system)
