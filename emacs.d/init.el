@@ -644,6 +644,22 @@
 (use-package dired-collapse)
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; ffap
+
+(use-package ffap
+  :demand t
+  :config
+  (defun my/ffap-remote (name)
+    (when (and (eq ?/ (string-to-char name))
+               (and (> (length default-directory) 5)
+                    (string-equal "/ssh:" (substring default-directory 0 5))))
+      (concat (string-remove-suffix
+               (tramp-file-local-name default-directory)
+               default-directory)
+              name)))
+  (add-to-list 'ffap-alist '("" . my/ffap-remote)))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; speedbar
 
 (use-package speedbar
