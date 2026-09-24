@@ -19,6 +19,10 @@
 
   :config
   (evil-mode 1)
+
+  ;; [2026-09-24 Thu 17:18] tmp FIXME: https://github.com/emacs-evil/evil/issues/2034
+  (put 'evil-default-state 'permanent-local t)
+  (put 'evil-echo-state 'permanent-local t)
   ;; FIXME GREP xim/input-method: trying this before activating evil:
   ;; (evil-set-initial-state 'exwm-mode 'emacs)
   (define-advice evil-disabled-buffer-p (:before-until () no-exwm)
