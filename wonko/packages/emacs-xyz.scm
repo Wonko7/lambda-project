@@ -37,17 +37,17 @@
 (define-public emacs-evil-snipe
   (package
     (name "emacs-evil-snipe")
-    (version "2.0.8")
+    (version "2.0.8-r1")
     (source
      (origin
        (method git-fetch)
        (uri
         (git-reference
-         (url "https://github.com/hlissner/evil-snipe")
-         (commit (string-append "v" version))))
+          (url "https://github.com/hlissner/evil-snipe")
+          (commit "16317d7e54313490a0fe8642ed9a1a72498e7ad2")))
        (file-name (git-file-name name version))
        (sha256
-        (base32 "18j33smlajj7ynigfgm64z3kfys5idbxin2gd93civ2564n85r33"))))
+        (base32 "0rg677wdybgjqz8kfr8v7xrcqw53qm1kxcsdsqqq8z0wklb0s29d"))))
     (inputs
      (list emacs-evil))
     (build-system emacs-build-system)
