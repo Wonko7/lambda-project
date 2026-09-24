@@ -338,7 +338,6 @@ provide an incremental search that moves all fake cursors in sync.")
         emacs-consult-yasnippet
         emacs-consult-eglot
         emacs-consult-org-roam
-        emacs-which-key
         emacs-yasnippet
         emacs-doom-snippets
         emacs-bash-completion
@@ -422,7 +421,6 @@ provide an incremental search that moves all fake cursors in sync.")
   (list gnupg
         password-store
         emacs-pass
-        emacs-auth-source-pass
         emacs-pinentry))
 
 (define-public %xorg-world
