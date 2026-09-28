@@ -505,10 +505,10 @@ estimated time to depletion, returns `lemon-battery-low-face'."
   (dimmer-adjustment-mode :foreground)
   (dimmer-fraction 0.3)
   :config
+  ;; also fun:
+  ;; (setq dimmer-adjustment-mode :background)
+  ;; (setq dimmer-fraction -0.08)
   (dimmer-mode))
-
-(setq dimmer-adjustment-mode :background)
-(setq dimmer-fraction -0.08)
 
 ;;; exwm.el ends here
 (provide 'conf/exwm)
