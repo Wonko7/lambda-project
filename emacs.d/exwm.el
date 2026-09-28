@@ -465,7 +465,7 @@ estimated time to depletion, returns `lemon-battery-low-face'."
 
   (cl-defmethod lemon-monitor-display ((this lemon-battery))
     "Return the display text for the battery monitor."
-    (when-let ((status (lemon-monitor-value this)))
+    (when-let* ((status (lemon-monitor-value this)))
       (let ((charging (string= (downcase (cdr (assoc ?B status))) "charging"))
             (percent (pcase (read (cdr (assoc ?p status)))
                        ((and (pred numberp) pct) pct)
