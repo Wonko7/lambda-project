@@ -66,29 +66,29 @@
    home-files-service-type
    (list
     `(".emacs.d/generated-values.el"
-      ,(scheme-file
+      ,(mixed-text-file
         "emacs_values_el"
-        #~(progn
+        ";;; generated-values.el -*- lexical-binding: t; -*-\n"
+        (object->string
+         `(progn
            (setq
-            my/theme                                #$theme
-            my/font-size                            #$font-size
-            my/modeline-height                      #$modeline-height
-            my/org-agenda-tags-column               #$org-agenda-tags-column
-            my/org-habit-preceding-days             #$org-habit-preceding-days
-            my/window-divider-default-right-width   #$window-divider-default-right-width
-            my/wake-up-notification-file            #$%wake-up-notification-file
-            my/background-colour                    #$%background-colour
-            my/foreground-hl-colour                 #$%foreground-hl-colour
-            my/font           #$%font
-            my/lambda-project #$%lambda-project
-            my/term-cmd       #$%term-cmd
-            my/lock-cmd       #$(apply
-                                 string-append
-                                 (concatenate
-                                  ((@ (srfi srfi-1) zip)
-                                   %lock-cmd
-                                   (circular-list " ")))))
-           (provide 'conf/generated-values)))))))
+            my/theme                                ,theme
+            my/font-size                            ,font-size
+            my/modeline-height                      ,modeline-height
+            my/org-agenda-tags-column               ,org-agenda-tags-column
+            my/org-habit-preceding-days             ,org-habit-preceding-days
+            my/window-divider-default-right-width   ,window-divider-default-right-width
+            my/wake-up-notification-file            ,%wake-up-notification-file
+            my/background-colour                    ,%background-colour
+            my/foreground-hl-colour                 ,%foreground-hl-colour
+            my/font           ,%font
+            my/lambda-project ,%lambda-project
+            my/term-cmd       ,%term-cmd
+            my/lock-cmd       ,(apply string-append
+                                      (concatenate
+                                       ((@ (srfi srfi-1) zip)
+                                        %lock-cmd (circular-list " ")))))
+           (provide 'conf/generated-values))))))))
 
 (define-public %profiles
   ;; ((name, packages, pinned channel))
