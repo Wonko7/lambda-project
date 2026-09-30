@@ -61,7 +61,7 @@
           (name 'nonguix)
           (url "https://gitlab.com/nonguix/nonguix")
           (branch "master")
-          (commit "accdba77be815bbe00868145dd66d68056eecf7a")
+          (commit "c0192e90a52cafb4d33b04734cbe9bbedd703a04")
           (introduction
            (make-channel-introduction
             "897c1a470da759236cc11798f4e0a5f7d4d59fbc"
@@ -71,7 +71,7 @@
           (name 'guix)
           (url "https://codeberg.org/guix/guix")
           (branch "master")
-          (commit "266a7b9707a8c98d778c07f351af1523fbbcd282")
+          (commit "7571767caf5ebc9fabc4d8202d8880dfa1c6f011")
           (introduction
            (make-channel-introduction
             "9edb3f66fd807b096b48283debdcddccfea34bad"
