@@ -116,7 +116,10 @@
         (progn
           (exwm-layout-toggle-fullscreen exwm--id)
           (exwm-input-grab-keyboard))
-      (if (= 1 (length (window-list)))
+      (if (= 1 (length (-filter (lambda (w)
+                                  ;; noticed this w/ speedbar
+                                  (not (window-dedicated-p w)))
+                                (window-list))))
           (let ((wc (my/get-workspace-window-configuration)))
             (when wc
               (register-val-jump-to wc nil)))
