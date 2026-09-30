@@ -189,6 +189,28 @@ Emacs that integrate with major modes like Org-mode.")
       (description "Display nerd icons in ibuffer")
       (license (@ (guix licenses) gpl3+)))))
 
+(define-public emacs-nerd-icons-speedbar
+  (let ((commit "b3afd73f1b2685d80529ff97b404f5a530ae34fe")
+        (revision "1"))
+    (package
+      (name "emacs-nerd-icons-speedbar")
+      (version (git-version "0.1.0" revision commit))
+      (home-page "https://github.com/Akane-6730/nerd-icons-speedbar")
+      (source
+       (origin
+         (method git-fetch)
+         (uri (git-reference (url home-page)
+                             (commit commit)))
+         (sha256
+          (base32
+           "1r5ci0h72ap3bma3wr0sr5xqjvigwjgp8zppnbcw7618607ccqqb"))))
+      (propagated-inputs
+       (list emacs-nerd-icons))
+      (build-system emacs-build-system)
+      (synopsis "Display nerd icons in speedbar")
+      (description "Display nerd icons in speedbar")
+      (license (@ (guix licenses) gpl3+)))))
+
 (define-public emacs-verbiste
   (package
     (name "emacs-verbiste")

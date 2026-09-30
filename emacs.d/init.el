@@ -643,12 +643,21 @@
 (use-package dired-open)
 (use-package dired-collapse)
 
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; speedbar
+
 (use-package speedbar
   :custom
   (speedbar-prefer-window t)
   (speedbar-window-default-width 25)
   (speedbar-window-max-width 25)
-  (speedbar-use-images nil))
+  (speedbar-use-images t))
+
+(use-package nerd-icons-speedbar
+  :demand t
+  :after speedbar
+  :config
+  (nerd-icons-speedbar-mode 1))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; ffap
@@ -665,13 +674,6 @@
                default-directory)
               name)))
   (add-to-list 'ffap-alist '("" . my/ffap-remote)))
-
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; speedbar
-
-(use-package speedbar
-  :custom
-  (speedbar-prefer-window t))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; ibuffer

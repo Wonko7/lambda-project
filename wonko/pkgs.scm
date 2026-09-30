@@ -364,6 +364,7 @@ provide an incremental search that moves all fake cursors in sync.")
         emacs-nerd-icons-completion
         emacs-nerd-icons-dired
         emacs-nerd-icons-ibuffer
+        emacs-nerd-icons-speedbar
         ;; emacs-all-the-icons
         ;; emacs-all-the-icons-completion
         ;; emacs-all-the-icons-dired
