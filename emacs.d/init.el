@@ -643,6 +643,13 @@
 (use-package dired-open)
 (use-package dired-collapse)
 
+(use-package speedbar
+  :custom
+  (speedbar-prefer-window t)
+  (speedbar-window-default-width 25)
+  (speedbar-window-max-width 25)
+  (speedbar-use-images nil))
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; ffap
 

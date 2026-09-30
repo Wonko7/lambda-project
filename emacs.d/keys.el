@@ -227,6 +227,8 @@
     "ff" #'find-file
     "fd" #'consult-ripfd
     "fD" #'consult-dir
+    "fT" #'speedbar-window
+    "ft" #'speedbar-get-focus
 
     ;; use this for something else here
     "ss" #'consult-outline ;; :desc "filter line"
