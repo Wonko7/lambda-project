@@ -269,6 +269,27 @@ Emacs that integrate with major modes like Org-mode.")
       (description "org-timegrid is a beautiful SVG week calendar for Org mode")
       (license (@ (guix licenses) gpl3+)))))
 
+(define-public emacs-org-roam-tree
+  (let ((commit "f88d59df29638ad90ed89c05348026350dac3eda"))
+    (package
+      (name "emacs-org-roam-tree")
+      (version "v0.0.0")
+      (source (origin
+                (method git-fetch)
+                (uri (git-reference
+                       (url "https://github.com/bradmont/org-roam-tree")
+                       (commit commit)))
+                (file-name (git-file-name name version))
+                (sha256
+                 (base32
+                  "1lmj2y4v08kcii60xsxd2v2kp64py1dyh88w28zfi6nn5aa835r8"))))
+      (build-system emacs-build-system)
+      (propagated-inputs (list emacs-org-roam))
+      (home-page "https://github.com/bradmont/org-roam-tree")
+      (synopsis "Creates a tree-like backlinks list you can use in your org-roam buffer")
+      (description "Creates a tree-like backlinks list you can use in your org-roam buffer")
+      (license (@ (guix licenses) gpl3+)))))
+
 (define-public emacs-time-zones
   (let ((commit "6fe85710c9dd4b87c613a345e5c0191ecb6ec386"))
     (package

@@ -120,6 +120,7 @@ provide an incremental search that moves all fake cursors in sync.")
         ;; org
         emacs-org
         emacs-org-roam
+        emacs-org-roam-tree
         emacs-org-super-agenda
         emacs-org-web-tools
         emacs-org-ql
