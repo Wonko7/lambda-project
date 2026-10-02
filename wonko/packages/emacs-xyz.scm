@@ -249,6 +249,7 @@ Emacs that integrate with major modes like Org-mode.")
       (license (@ (guix licenses) gpl3+)))))
 
 (define-public emacs-org-timegrid
+  ;; warning: AI generated slop. works for now.
   (let ((commit "496873dc5aaede157e9523888a6fbba552806dbd"))
     (package
       (name "emacs-org-timegrid")
