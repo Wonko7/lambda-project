@@ -360,7 +360,7 @@ provide an incremental search that moves all fake cursors in sync.")
         emacs-nyan-mode
         emacs-doom-modeline
         emacs-svg-tag-mode
-        (@ (wonko packages emacs-xyz) emacs-doom-themes) ;; FIXME
+        emacs-doom-themes
         emacs-nerd-icons
         emacs-nerd-icons-completion
         emacs-nerd-icons-dired
