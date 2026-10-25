@@ -105,6 +105,8 @@
     "oiw"  '("web" . (keymap))
     "oiwe" #'org-web-tools-insert-web-page-as-entry ;; :desc "web: insert entry"
     "oiwu" #'org-web-tools-insert-link-for-url      ;; :desc "web: insert url"
+    "oil"  #'org-add-note
+    "oip"  #'org-set-property
     "ow"   '("insert web" . (keymap))
     "owe"  #'org-web-tools-insert-web-page-as-entry
     "owu"  #'org-web-tools-insert-link-for-url

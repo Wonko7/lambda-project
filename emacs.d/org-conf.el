@@ -104,6 +104,10 @@
 </div>")
 
   :config
+  (setq org-log-note-headings
+        (cons '(note .  "%t") ;; I'm happy keeping the other defaults:
+              (assq-delete-all 'note org-log-note-headings)))
+
   (defun my/align-org-tags ()
     (interactive)
     (when org-auto-align-tags
