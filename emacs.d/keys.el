@@ -175,6 +175,7 @@
     "pC"  #'projectile-cleanup-known-projects
     "pK"  #'projectile-kill-buffers
     "pS"  #'projectile-save-project-buffers
+    "ps"  #'projectile-save-project-buffers
     ;; "ps"  #'projectile-run-shell
     ;; "ps"  #'ws/proj-shell
     "pb"  #'projectile-ibuffer
