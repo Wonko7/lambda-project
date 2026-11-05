@@ -251,10 +251,10 @@
       (license (@ (guix licenses) gpl3+)))))
 
 (define-public emacs-time-zones
-  (let ((commit "6fe85710c9dd4b87c613a345e5c0191ecb6ec386"))
+  (let ((commit "85502669cc991805061afa1c479ec1c526be3ba4"))
     (package
       (name "emacs-time-zones")
-      (version "v0.5.3")
+      (version "v0.5.4")
       (source (origin
                 (method git-fetch)
                 (uri (git-reference
@@ -263,7 +263,7 @@
                 (file-name (git-file-name name version))
                 (sha256
                  (base32
-                  "01is0p0wibqwmp7m9vd29y4x4r0a9q0qvwgfkiva59sxpzq570jr"))))
+                  "12inmfp8gfvdb6xyjrq7jvqi06f5l54jbmxfiy5b9kk6z8hw7y2c"))))
       (build-system emacs-build-system)
       (home-page "https://github.com/xenodium/time-zones")
       (synopsis "A lovely major mode to view city times across the world.")
@@ -407,3 +407,5 @@ And as such, it is effectively a drop-in replacement for them.")
                          (inherit emacs-next)
                          (inputs (modify-inputs (package-inputs emacs-next)
                                    (prepend libxaw)))))))))
+
+emacs-time-zones
