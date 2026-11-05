@@ -209,7 +209,7 @@ provide an incremental search that moves all fake cursors in sync.")
         emacs-dired-hacks
         emacs-dired-toggle-sudo
         emacs-dired-preview
-        emacs-time-zones
+        (@ (wonko packages emacs-xyz) emacs-time-zones) ;; FIXME yay upstreamed, but it's borked
         emacs-casual
         emacs-elpher
         emacs-calibre
