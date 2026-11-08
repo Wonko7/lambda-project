@@ -102,7 +102,7 @@ the aliases definitions & the new layer."
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; serialise
 
-(define* (sexps-to-string #:rest sexps)
+(define* (sexps-to-string #:rest sexps) ;; FIXME see gexp.scm
   (apply string-append
          (apply append
                 (zip (circular-list "\n")
@@ -243,12 +243,17 @@ the aliases definitions & the new layer."
 
 (define kmonad-system-actions-aliases
   (append
+   ;; click workaround:
+   (let ((xdotool "/run/privileged/bin/sudo -u wonko DISPLAY=:9 /home/wonko/.guix-home/profile/bin/xdotool "))
+     `((defalias RIP #((around A-ssrq s) ;; sync
+                       (pause 1000)
+                       (around A-ssrq u) ;; remount ro
+                       (pause 1000)
+                       (around A-ssrq b)))
+       (defalias cl1 (cmd-button ,(string-append xdotool "click 1")))
+       (defalias cl2 (cmd-button ,(string-append xdotool "click 2")))
+       (defalias cl3 (cmd-button ,(string-append xdotool "click 3")))))
    ;; sysrq:
-   '((defalias RIP #((around A-ssrq s)    ;; sync
-                     (pause 1000)
-                     (around A-ssrq u)    ;; remount ro
-                     (pause 1000)
-                     (around A-ssrq b)))) ;; reboot
    (map char-index->sysrq-alias (range 0 25))
    ;; chvt:
    (map
@@ -343,10 +348,10 @@ the aliases definitions & the new layer."
 (define whitespace
   '(deflayer whitespace
      esc  mute vold volu XX   XX   XX   XX   XX   XX   XX   XX   XX
-     XX   home XX   XX   end  del  del  XX   XX   XX   XX   XX   XX   bspc  ret  brup pgup
+     XX   @cl3 @cl2 @cl1 end  del  del  XX   XX   XX   XX   XX   XX   bspc  ret  brup pgup
      tab  home XX   tab  XX   bspc bspc pgup up   pgdn XX   XX   XX   XX    del  brdn pgdn
      caps XX   XX   esc  esc  ret  ret  left down rght XX   XX   XX
-     XX   XX   XX   esc  esc  tab  tab  esc  esc  XX   XX   XX                   brup
+     XX   XX   XX   esc  esc  tab  tab  esc  @cl1 @cl2 @cl3 XX                   brup
      XX   XX   XX             spc            XX   XX   XX   XX              vold brdn volu))
 
 (define kmonad-whitespace-layer

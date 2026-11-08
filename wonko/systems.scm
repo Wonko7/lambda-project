@@ -469,7 +469,8 @@
      (mixed-text-file "sudoers"
                       (plain-file-content %sudoers-specification) "\n"
                       "kmonad ALL=(ALL) NOPASSWD: " %sys-profile-path "setxkbmap"
-                      ", " %sys-profile-path "chvt" "\n"))
+                      ", " %sys-profile-path "chvt"
+                      ", " "/home/wonko/.guix-home/profile/bin/xdotool" "\n"))
 
     (file-systems '())))
 
