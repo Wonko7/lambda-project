@@ -375,21 +375,6 @@ This package intends to take from doc-view, nov.el, and pdf-tools and make them 
 And as such, it is effectively a drop-in replacement for them.")
     (license (@ (guix licenses) gpl3+))))
 
-(define-public emacs-minimal-bf
-
-  ;; add bugfix https://lists.gnu.org/archive/html/bug-gnu-emacs/2026-09/msg01283.html
-  (package
-    (inherit emacs-minimal)
-    ;; (name "custom-emacs-bf")
-    (source
-     (origin
-       (inherit (package-source emacs-minimal))
-       (patches (cons
-                 (string-append %lambda-project
-                                "/wonko/packages/patches/emacs-multibyte-str.patch")
-                 (origin-patches
-                  (package-source emacs-minimal))))))))
-
 ;; https://issues.guix.gnu.org/issue/73416#4
 ;; check if this is still needed when revert patch hits master, in the meantime it means that
 ;; the emacs specified with an absolute path in xsession script is replaced by the one in
@@ -406,19 +391,13 @@ And as such, it is effectively a drop-in replacement for them.")
                               (delete 'check)))))))
 
 
-(define-public custom-emacs-bf
-  (package
-    (inherit custom-emacs)
-    (source (package-source emacs-minimal-bf))))
-
 (define-public emacs-exwm-custom-emacs
   (package
     (inherit emacs-exwm)
     (name "emacs-exwm-custom-emacs")
     (arguments
      (substitute-keyword-arguments (package-arguments emacs-exwm)
-       ;; ((#:emacs _ #f) custom-emacs) ;; FIXME [2026-11-08 Sun 14:15] see multibyte
-       ((#:emacs _ #f) custom-emacs-bf)))))
+       ((#:emacs _ #f) custom-emacs)))))
 
 (define-public emacs-exwm-custom-emacs-next
   (package
@@ -430,5 +409,3 @@ And as such, it is effectively a drop-in replacement for them.")
                          (inherit emacs-next)
                          (inputs (modify-inputs (package-inputs emacs-next)
                                    (prepend libxaw)))))))))
-
-emacs-exwm-custom-emacs
