@@ -1061,12 +1061,18 @@ EXTRA-FILES can be used to append extra files to the list."
            :jump-to-captured t))))
 
 (use-package org-timegrid
+  :demand t
   :custom
   (org-timegrid-highlight-current-day t)
   (org-timegrid-start-hour 8)
   (org-timegrid-end-hour 20)
   (org-timegrid-org-exclude-properties '(("STYLE" . "habit")))
-  :commands (org-timegrid-week))
+  :commands (org-timegrid-week)
+  :config
+  (general-evil-define-key '(normal) org-timegrid-mode-map
+    "]]"        #'org-timegrid-next-week
+    "[["        #'org-timegrid-previous-week
+    "q"         #'kill-current-buffer))
 
 (use-package nano-calendar
   :custom
