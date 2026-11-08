@@ -537,15 +537,7 @@ EXTRA-FILES can be used to append extra files to the list."
     (mapcar
      (lambda (entry)
        (let ((cat "📜 Holiday"))
-         (store-substring entry 2 cat)
-         ;; remove one space between category and item because emoji = 2 spaces
-         (let ((len1 (- (length entry) 1))
-               (i    (+ 2 (length cat))))
-           (while (< i len1)
-             (aset entry i (aref entry (+ 1 i)))
-             (setq i (+ 1 i)))
-           (aset entry len1 ? )
-           entry)))
+         (replace-regexp-in-string "Diary     " cat entry)))
      entries))
 
   (advice-add #'org-get-entries-from-diary
