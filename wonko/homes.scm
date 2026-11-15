@@ -544,7 +544,12 @@
          (string-append %lambda-project "/misc/mpv.conf")))
       (".config/mpv/input.conf"
        ,(local-file
-         (string-append %lambda-project "/misc/mpv-input.conf")))))
+         (string-append %lambda-project "/misc/mpv-input.conf")))
+      (".config/zathura/zathurarc"
+       ,(mixed-text-file
+         "zathurarc"
+         "map [normal] H adjust_window best-fit\n"
+         "map [normal] W adjust_window width\n"))))
 
    (simple-service 'guix-config-files
                    home-files-service-type
