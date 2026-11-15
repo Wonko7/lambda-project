@@ -173,9 +173,10 @@
     (pcase exwm-class-name
       ("Firefox" (progn
                    (exwm-workspace-move-window 4)
-                   (exwm-layout-set-fullscreen))
-       ("vlc" (exwm-layout-set-fullscreen))
-       ("mpv" (exwm-layout-set-fullscreen)))))
+                   (exwm-layout-set-fullscreen)))
+      ("mpv" (exwm-layout-set-fullscreen))
+      ("vlc" (exwm-layout-set-fullscreen))
+      ("Zathura" (exwm-layout-hide-mode-line))))
 
   (defvar my/init-ement-room-list
     '((lambda (buffer-name action)
@@ -216,6 +217,8 @@
     (setq my/exwm-workspace-previous-index exwm-workspace-current-index))
 
   (defun my/init-exwm ()
+    ;; Configure windows as they're created
+    (add-hook 'exwm-manage-finish-hook #'efs/configure-window-by-class)
     ;; When window "class" updates, use it to set the buffer name
     (add-hook 'exwm-update-class-hook #'efs/exwm-update-class)
     ;; When window title updates, use it to set the buffer name
