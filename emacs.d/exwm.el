@@ -475,7 +475,7 @@ estimated time to depletion, returns `lemon-battery-low-face'."
                        (_ 0)))
             (time-left (cdr (assoc ?t status))))
         (thread-first
-          (if (or (= percent 100) (string= time-left "0:00"))
+          (if (or (>= percent 99) (string= time-left "0:00"))
               "🔋"
             (format "🪫 %d%%%s"
                     percent
