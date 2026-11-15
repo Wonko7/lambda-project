@@ -17,6 +17,9 @@
   (setq evil-want-C-i-jump t)
   (setq evil-disable-insert-state-bindings t)
 
+  :custom
+  (evil-cross-lines t)
+
   :config
   (evil-mode 1)
 
