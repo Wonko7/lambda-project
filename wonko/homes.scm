@@ -600,7 +600,6 @@
          "_"
          (with-imported-modules
              '((wonko spock)
-               (srfi srfi-1)
                (guix build utils))
            #~(begin
                (use-modules (wonko spock)
@@ -626,8 +625,7 @@
        ,(program-file
          "spock"
          (with-imported-modules
-             '((wonko spock)
-               (srfi srfi-1))
+             '((wonko spock))
            #~(begin
                (use-modules
                 (srfi srfi-1)
