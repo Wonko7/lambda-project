@@ -634,7 +634,12 @@
 
 (use-package speedbar
   :custom
+  (speedbar-obj-do-check nil)
+  (speedbar-vc-do-check nil)
+  (speedbar-show-unknown-files t)
+  ;; window mode
   (speedbar-prefer-window t)
+  ;; fancy
   (speedbar-window-default-width 25)
   (speedbar-window-max-width 25)
   (speedbar-use-images t))
