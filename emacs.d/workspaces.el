@@ -205,8 +205,8 @@
                         :buffer-f (progn (my/irc-init)
                                          "#guix"))
                       ( :name mtx
-                        :buffer-f (progn (my/ement-init)
-                                         "*Ement Room List*"))))))
+                        :buffer-f (progn ;; (my/ement-init)
+                                    "*scratch*"))))))
 
   (defun ws/init-layout-buffers (layout)
     (mapcar
@@ -321,6 +321,8 @@
   (setf (nth 5 ws/auto-start-state) nil)
   (setf (nth 3 ws/auto-start-state) nil)
   (setf (nth 0 ws/auto-start-state) nil)
+  ;; auto run comms for enterprise only:
+  (setf (nth 9 ws/auto-start-state) (equal "enterprise" (system-name)))
 
   (defun ws/check-and-mark-auto-start-state (i)
     (let ((state (nth i ws/auto-start-state)))
@@ -333,7 +335,6 @@
                     (and (= exwm-workspace-current-index i)
                          (ws/check-and-mark-auto-start-state i))))
           (cond ((run-init-p 9)
-                 (push my/init-ement-room-list display-buffer-alist)
                  (ws/set-layout 'comms))
                 ((run-init-p 8)
                  (projectile-switch-project-by-name my/lambda-project))
