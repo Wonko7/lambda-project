@@ -375,6 +375,32 @@ This package intends to take from doc-view, nov.el, and pdf-tools and make them 
 And as such, it is effectively a drop-in replacement for them.")
     (license (@ (guix licenses) gpl3+))))
 
+;; ai
+(define-public emacs-gptel-annotate
+  ;; No releases.
+  (let ((commit "ec65d175b7a1b83fa6f256f5454b2e5f082b4841")
+        (revision "0"))
+    (package
+      (name "emacs-gptel-annotate")
+      (version (git-version "0.0.1" revision commit))
+      (source
+       (origin
+         (uri (git-reference
+                (url "https://github.com/karthink/gptel-annotate")
+                (commit commit)))
+         (method git-fetch)
+         (sha256
+          (base32 "1k7x6v1y7fzz8ad5z36qyy6njyw65gzwa7i5hvqcv7r4f36avdfn"))
+         (file-name (git-file-name name version))))
+      (build-system emacs-build-system)
+      (propagated-inputs
+       (list emacs-compat emacs-gptel))
+      (home-page "https://github.com/karthink/gptel-annotate")
+      (synopsis "view LLM responses as buffer annotations")
+      (description
+       "view LLM responses as buffer annotations")
+      (license license:gpl3+))))
+
 ;; https://issues.guix.gnu.org/issue/73416#4
 ;; check if this is still needed when revert patch hits master, in the meantime it means that
 ;; the emacs specified with an absolute path in xsession script is replaced by the one in

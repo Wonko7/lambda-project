@@ -160,6 +160,7 @@ provide an incremental search that moves all fake cursors in sync.")
         emacs-gptel-agent
         emacs-gptel-prompts
         emacs-gptel-quick
+        emacs-gptel-annotate
         emacs-ob-gptel
 
         ;; evil
