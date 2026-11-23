@@ -408,7 +408,6 @@ provide an incremental search that moves all fake cursors in sync.")
         emacs-slack
         ;; emacs-erc-hl-nicks
         emacs-erc-image
-        ;; pantalaimon
 
         ;; ☠
         emacs-transmission))
@@ -675,8 +674,8 @@ provide an incremental search that moves all fake cursors in sync.")
 (define-public %os-nonfree
   (list fwupd-nonfree))
 
-(define-public %comms-world
-  (list pantalaimon))
+;; (define-public %comms-world
+;;   (list pantalaimon))
 
 (define-public %borked-2026-02
   (list ungoogled-chromium))
