@@ -132,9 +132,11 @@ the aliases definitions & the new layer."
                   ((user . disp)
                    (string-append
                     ;; reset options
-                    sudo user display disp " " %sys-profile-path setxkb " us -option" ";\n"
+                    sudo user display disp " " %kmonad-su-profile-path
+                    setxkb " us -option" ";\n"
                     ;; set kbd
-                    sudo user display disp " " %sys-profile-path setxkb xkb ";\n")))
+                    sudo user display disp " " %kmonad-su-profile-path
+                    setxkb xkb ";\n")))
                 '(("wonko" . ":9")
                   ("media" . ":11")
                   ("tina"  . ":10"))))))
@@ -244,7 +246,8 @@ the aliases definitions & the new layer."
 (define kmonad-system-actions-aliases
   (append
    ;; click workaround:
-   (let ((xdotool "/run/privileged/bin/sudo -u wonko DISPLAY=:9 /home/wonko/.guix-home/profile/bin/xdotool "))
+   (let ((xdotool (string-append "/run/privileged/bin/sudo -u wonko DISPLAY=:9 "
+                                 %kmonad-su-profile-path "xdotool ")))
      `((defalias RIP #((around A-ssrq s) ;; sync
                        (pause 1000)
                        (around A-ssrq u) ;; remount ro
@@ -262,7 +265,8 @@ the aliases definitions & the new layer."
         `(defalias
            ,(string->symbol (string-append (if (> i 9) "v" "vt") n))
            (cmd-button
-            ,(string-append "/run/privileged/bin/sudo " %sys-profile-path "chvt " n)))))
+            ,(string-append "/run/privileged/bin/sudo " %kmonad-su-profile-path
+                            "chvt " n)))))
     (range 1 12))))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;

@@ -681,6 +681,11 @@ provide an incremental search that moves all fake cursors in sync.")
 ;; (define-public %comms-world
 ;;   (list pantalaimon))
 
+(define-public %kmonad-su-world
+  (list kbd ; chvt
+        setxkbmap
+        xdotool))
+
 (define-public %borked-2026-02
   (list ungoogled-chromium))
 

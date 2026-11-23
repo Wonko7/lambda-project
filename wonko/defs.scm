@@ -36,6 +36,7 @@
 
 (define-public %lambda-project "/code/lambda-project")
 (define-public %sys-profile-path "/run/current-system/profile/bin/")
+(define-public %kmonad-su-profile-path "/run/current-system/kmonad-su-profile/bin/")
 
 (define-public %wake-up-notification-file "/run/systemd/wakeup")
 

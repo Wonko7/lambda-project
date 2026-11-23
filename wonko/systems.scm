@@ -317,14 +317,15 @@
 
    ;; I want this to be used rather than the old utils in extra-profiles
    ;; ... which is still a useful fallback, but isn't often updated.
-   (service (make-extra-profile-service-type "utils")   (append
-                                                         %dev-world
-                                                         %git-world
-                                                         %utils-world))
-   (service (make-extra-profile-service-type "desktop") %desktop-world)
-   (service (make-extra-profile-service-type "web")     %web-world)
-   (service (make-extra-profile-service-type "img")     %image-edition-world)
-   (service (make-extra-profile-service-type "fonts")   %fonts-world)
+   (service (make-extra-profile-service-type "utils")     (append
+                                                           %dev-world
+                                                           %git-world
+                                                           %utils-world))
+   (service (make-extra-profile-service-type "desktop")   %desktop-world)
+   (service (make-extra-profile-service-type "web")       %web-world)
+   (service (make-extra-profile-service-type "img")       %image-edition-world)
+   (service (make-extra-profile-service-type "fonts")     %fonts-world)
+   (service (make-extra-profile-service-type "kmonad-su") %kmonad-su-world)
 
    (udev-rules-service 'android android-udev-rules #:groups '("adbusers"))
 
@@ -467,9 +468,10 @@
     (sudoers-file
      (mixed-text-file "sudoers"
                       (plain-file-content %sudoers-specification) "\n"
-                      "kmonad ALL=(ALL) NOPASSWD: " %sys-profile-path "setxkbmap"
-                      ", " %sys-profile-path "chvt"
-                      ", " "/home/wonko/.guix-home/profile/bin/xdotool" "\n"))
+                      "kmonad ALL=(ALL) NOPASSWD: "
+                      %kmonad-su-profile-path "chvt" ", "
+                      %kmonad-su-profile-path "setxkbmap" ", "
+                      %kmonad-su-profile-path "xdotool" "\n"))
 
     (file-systems '())))
 
