@@ -157,6 +157,10 @@ provide an incremental search that moves all fake cursors in sync.")
 
         ;; I, for one, welcome our new ai overlords
         emacs-gptel
+        emacs-gptel-agent
+        emacs-gptel-prompts
+        emacs-gptel-quick
+        emacs-ob-gptel
 
         ;; evil
         emacs-evil
