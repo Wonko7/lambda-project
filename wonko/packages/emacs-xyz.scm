@@ -36,6 +36,9 @@
   #:use-module (srfi srfi-1)
   #:use-module (ice-9 match))
 
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; evil
+
 (define-public emacs-evil-snipe
   (package
     (name "emacs-evil-snipe")
@@ -63,6 +66,9 @@
     (description
      "It provides 2-character motions for quickly (and more accurately) jumping around text, compared to evil's built-in f/F/t/T motions, incrementally highlighting candidate targets as you type.")
     (license (@ (guix licenses) gpl3+))))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; fancy
 
 (define-public emacs-zathura-sync-theme
   (package
@@ -172,6 +178,9 @@
       (description "Display nerd icons in speedbar")
       (license (@ (guix licenses) gpl3+)))))
 
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; org / writing
+
 (define-public emacs-verbiste
   (package
     (name "emacs-verbiste")
@@ -271,6 +280,9 @@
       (description "A lovely major mode to view city times across the world.")
       (license (@ (guix licenses) gpl3+)))))
 
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; wip
+
 (define-public emacs-tramp-hlo
   ;; wip
   (let ((commit "b726b4042e96ac5cead396c8d12c01e6bad2bd78"))
@@ -294,6 +306,9 @@
 This module implements some of those operations as single round trip tramp operations. The bulk of the operation is implemented as a server side bash script, rather than an elisp function. In practice this makes a lot of day to day editing on remote hosts much more responsive.")
       (license (@ (guix licenses) gpl3+)))))
 
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; search
+
 (define-public emacs-consult-ripfd
   (package
     (name "emacs-consult-ripfd")
@@ -313,6 +328,9 @@ This module implements some of those operations as single round trip tramp opera
     (synopsis "a ripgrep + fd mashup in Emacs")
     (description "a ripgrep + fd mashup in Emacs")
     (license (@ (guix licenses) gpl3+))))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; desktop stuff
 
 (define-public emacs-exwm-firefox-evil
   (package
@@ -375,7 +393,9 @@ This package intends to take from doc-view, nov.el, and pdf-tools and make them 
 And as such, it is effectively a drop-in replacement for them.")
     (license (@ (guix licenses) gpl3+))))
 
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; ai
+
 (define-public emacs-gptel-annotate
   ;; No releases.
   (let ((commit "ec65d175b7a1b83fa6f256f5454b2e5f082b4841")
@@ -425,6 +445,9 @@ And as such, it is effectively a drop-in replacement for them.")
       (description
        "A collection of presets for gptel")
       (license license:gpl3+))))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; emacs & exwm
 
 ;; https://issues.guix.gnu.org/issue/73416#4
 ;; check if this is still needed when revert patch hits master, in the meantime it means that
