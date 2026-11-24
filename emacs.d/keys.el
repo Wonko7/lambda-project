@@ -277,9 +277,8 @@
     "z'c" (li (my/local-async-shell-command "dunstctl close"))
     "z'C" (li (my/local-async-shell-command "dunstctl close-all"))
     "z'h" (li (my/local-async-shell-command "dunstctl history"))
-    "z't" (lambda () (interactive)
-            (my/local-async-shell-command
-             "dunstify 'How are we gonna fuck this pig?' \
+    "z't" (li (my/local-async-shell-command
+               "dunstify 'How are we gonna fuck this pig?' \
                      'With enough cologne to upset a Bangkok ladyboy.'")))
 
   ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
