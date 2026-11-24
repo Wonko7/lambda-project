@@ -156,6 +156,11 @@
           :protocol "http"
           :host "of-course-i-still-love-you.star-fleet.local:6060"
           :models '(lol)))
+  (gptel-make-openai "chinese-skynet"
+    :stream t
+    :protocol "http"
+    :host "of-course-i-still-love-you.star-fleet.local:6061"
+    :models '(code))
   (general-evil-define-key '(normal insert) gptel-mode-map
     "C-c C-c" #'gptel-send)
   (general-evil-define-key '(normal) gptel-mode-map
@@ -168,7 +173,11 @@
 (use-package gptel-preset-collection
   :after gptel
   :config
-  (gptel-make-preset 'nor :description "No reasoning" :include-reasoning nil))
+  (gptel-make-preset 'nor :description "No reasoning" :include-reasoning nil)
+  (gptel-make-preset 'code
+    :description "code llm"
+    :backend "chinese-skynet"
+    :model 'code))
 
 (use-package gptel-quick
   :after gptel)
