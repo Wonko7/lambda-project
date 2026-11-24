@@ -262,6 +262,12 @@
     "lR" #'ws/layout-reinit
     "lh" #'ws/toggle-hide-your-kids
 
+    ;; skynet query
+    "q" '("skynet" . (keymap))
+    "qa" #'gptel-annotate
+    "qs" #'gptel-send
+    "qo" #'gptel-org-set-topic
+
     ;; xorg stuff
     "z"   '("Xorg desktop things" . (keymap))
     "zz"  (li (my/local-async-shell-command my/lock-cmd))
