@@ -152,15 +152,26 @@
   ;; https://github.com/karthink/gptel/issues/556
   (setq gptel-backend
         (gptel-make-openai "skynet"
-                           :stream t
-                           :protocol "http"
-                           :host "of-course-i-still-love-you.star-fleet.local:6060"
-                           :models '(lol)))
+          :stream t
+          :protocol "http"
+          :host "of-course-i-still-love-you.star-fleet.local:6060"
+          :models '(lol)))
   (general-evil-define-key '(normal insert) gptel-mode-map
     "C-c C-c" #'gptel-send)
   (general-evil-define-key '(normal) gptel-mode-map
     :prefix "RET"
     "RET" #'gptel-send))
+
+(use-package gptel-annotate
+  :after gptel)
+
+(use-package gptel-preset-collection
+  :after gptel
+  :config
+  (gptel-make-preset 'nor :description "No reasoning" :include-reasoning nil))
+
+(use-package gptel-quick
+  :after gptel)
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; sql
