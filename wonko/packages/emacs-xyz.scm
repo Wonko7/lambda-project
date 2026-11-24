@@ -401,6 +401,31 @@ And as such, it is effectively a drop-in replacement for them.")
        "view LLM responses as buffer annotations")
       (license license:gpl3+))))
 
+(define-public emacs-gptel-preset-collection
+  ;; No releases.
+  (let ((commit "38651c2baf849e930e4f75b121df513989443898")
+        (revision "0"))
+    (package
+      (name "emacs-gptel-preset-collection")
+      (version (git-version "0.0.1" revision commit))
+      (source
+       (origin
+         (uri (git-reference
+                (url "https://github.com/karthink/gptel-preset-collection")
+                (commit commit)))
+         (method git-fetch)
+         (sha256
+          (base32 "16wpm9arrw18b1j1lbxbvp7p76q4rask829m260bz1yxf55p5a3d"))
+         (file-name (git-file-name name version))))
+      (build-system emacs-build-system)
+      (propagated-inputs
+       (list emacs-compat emacs-gptel))
+      (home-page "https://github.com/karthink/gptel-preset-collection")
+      (synopsis "A collection of presets for gptel")
+      (description
+       "A collection of presets for gptel")
+      (license license:gpl3+))))
+
 ;; https://issues.guix.gnu.org/issue/73416#4
 ;; check if this is still needed when revert patch hits master, in the meantime it means that
 ;; the emacs specified with an absolute path in xsession script is replaced by the one in
