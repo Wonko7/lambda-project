@@ -147,6 +147,7 @@
   (gptel-default-mode #'org-mode)
   (gptel-model 'lol)
 
+  :demand t
   :config
   ;; [2026-05-11 Mon 12:15] recursive require if in :custom
   ;; https://github.com/karthink/gptel/issues/556
@@ -177,7 +178,10 @@
   (gptel-make-preset 'code
     :description "code llm"
     :backend "chinese-skynet"
-    :model 'code))
+    :model 'code)
+  (gptel-make-preset 'pro
+    :description "adds professional context"
+    :context '("/data/org/here-be-dragons/work/llm/20261124165149-llm_pro_work_presets.org")))
 
 (use-package gptel-quick
   :after gptel)
