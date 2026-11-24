@@ -263,10 +263,14 @@
     "lh" #'ws/toggle-hide-your-kids
 
     ;; skynet query
-    "q" '("skynet" . (keymap))
-    "qa" #'gptel-annotate
-    "qs" #'gptel-send
-    "qo" #'gptel-org-set-topic
+    "q"     '("skynet" . (keymap))
+    "qa"    #'gptel-annotate
+    "qs"    #'gptel-send
+    "q RET" #'gptel-send
+    "qw"    #'gptel-rewrite
+    "qr"    #'gptel-rewrite
+    "qo"    #'gptel-org-set-topic
+    "q?"    #'gptel-quick
 
     ;; xorg stuff
     "z"   '("Xorg desktop things" . (keymap))
