@@ -18,8 +18,8 @@
     ":"       #'execute-extended-command ;;  "exec stuff"
     "<SPC>"   (li-local (consult-buffer))
     "C-<SPC>" (li-local (consult-buffer))
-    "/"       #'consult-ripgrep          ;;  "grep"
-    "'"       #'project-find-file        ;;  "proj buffers"
+    "/"       #'consult-ripgrep   ;;  "grep"
+    "'"       #'project-find-file ;;  "proj buffers"
     ;; "'" #'counsel-projectile-find-file
 
     ;; embark
@@ -236,6 +236,7 @@
     ;; use this for something else here
     "ss" #'consult-outline ;; :desc "filter line"
     "sl" #'consult-line
+    "sm" #'consult-line-multi ;;
     "sf" #'consult-focus-lines
 
     ;; code stuff

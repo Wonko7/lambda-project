@@ -457,6 +457,7 @@ appear to be a match."
     "g" #'consult-git-grep
     "s" #'consult-outline
     "l" #'consult-line
+    "m" #'consult-line-multi
     "f" #'consult-focus-lines
     "K" #'keep-lines
     "F" #'flush-lines
