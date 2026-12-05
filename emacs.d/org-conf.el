@@ -279,12 +279,12 @@
                            ,(concat "#+title: ${title}\n"
                                     "#+filetags: :tech:\n"))
         :unnarrowed t)
-       ("w" "👾 work" plain "%?"
+       ("W" "👾 work" plain "%?"
         :target (file+head ,(concat "work/inactive/" slug)
                            ,(concat "#+title: ${title}\n"
                                     "#+filetags: :work:\n"))
         :unnarrowed t)
-       ("W" "🌍 world" plain "%?"
+       ("o" "🌍 world" plain "%?"
         :target (file+head ,(concat "world/" slug)
                            ,(concat "#+title: ${title}\n"))
         :unnarrowed t))))
