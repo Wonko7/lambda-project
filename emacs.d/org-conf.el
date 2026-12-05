@@ -148,6 +148,9 @@
 
   (general-evil-define-key '(normal) org-mode-map
     :prefix "RET"
+    "tir"   #'org-table-insert-row
+    "tic"   #'org-table-insert-column
+    "tih"   #'org-table-insert-hline
     "at"    #'my/align-org-tags
     "aT"    #'org-table-align
     "l"     #'org-toggle-link-display
