@@ -148,6 +148,7 @@
 
   (general-evil-define-key '(normal) org-mode-map
     :prefix "RET"
+    "ta"    #'org-table-align
     "tir"   #'org-table-insert-row
     "tic"   #'org-table-insert-column
     "tih"   #'org-table-insert-hline
@@ -157,6 +158,10 @@
     "zL"    #'org-toggle-link-display
     "o"     #'consult-outline
     "y"     #'my/kill-src-block-at-point
+    "iw"    #'org-web-tools-insert-link-for-url ;; :desc "web: insert url"
+    "iW"    #'org-web-tools-insert-web-page-as-entry ;; :desc "web: insert entry"
+    "il"    #'org-add-note
+    "ip"    #'org-set-property
     "RET"   #'+org/dwim-at-point
     ;; this should be in org-roam but the "RET" prefix key overlap doesn't work
     "j"     #'org-roam-dailies-goto-next-note
