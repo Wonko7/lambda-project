@@ -359,7 +359,7 @@ provide an incremental search that moves all fake cursors in sync.")
         ;; word smith
         emacs-olivetti
 
-        ;; simple gui
+        ;; simple gui / fancy:
         emacs-alert
         emacs-beacon
         emacs-nyan-mode
@@ -393,6 +393,7 @@ provide an incremental search that moves all fake cursors in sync.")
         emacs-ace-jump-mode ;; FIXME
         ;; emacs-buffer-expose
         emacs-switch-window
+        emacs-posframe
 
         ;; system
         emacs-bluetooth
