@@ -169,10 +169,12 @@
     "RET" #'gptel-send))
 
 (use-package gptel-annotate
+  :demand t
   :after gptel)
 
 (use-package gptel-preset-collection
   :after gptel
+  :demand t
   :config
   (gptel-make-preset 'nor :description "No reasoning" :include-reasoning nil)
   (gptel-make-preset 'code
@@ -184,6 +186,10 @@
     :context '("/data/org/here-be-dragons/work/llm/20261124165149-llm_pro_work_presets.org")))
 
 (use-package gptel-quick
+  :after gptel)
+
+(use-package gptel-agent
+  :demand t
   :after gptel)
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
