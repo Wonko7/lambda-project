@@ -157,11 +157,18 @@
           :protocol "http"
           :host "of-course-i-still-love-you.star-fleet.local:6060"
           :models '(lol)))
-  (gptel-make-openai "chinese-skynet"
-    :stream t
-    :protocol "http"
-    :host "of-course-i-still-love-you.star-fleet.local:6061"
-    :models '(code))
+  (setq skynet/chinese-backend
+        (gptel-make-openai "chinese-skynet"
+          :stream t
+          :protocol "http"
+          :host "of-course-i-still-love-you.star-fleet.local:6061"
+          :models '(code)))
+  (setq skynet/nor-backend
+        (gptel-make-openai "skynet-nor"
+          :stream t
+          :protocol "http"
+          :host "of-course-i-still-love-you.star-fleet.local:6062"
+          :models '(nor)))
   (general-evil-define-key '(normal insert) gptel-mode-map
     "C-c C-c" #'gptel-send)
   (general-evil-define-key '(normal) gptel-mode-map
@@ -176,7 +183,10 @@
   :after gptel
   :demand t
   :config
-  (gptel-make-preset 'nor :description "No reasoning" :include-reasoning nil)
+  (gptel-make-preset 'nor
+    :description "No reasoning"
+    :backend "skynet-nor"
+    :model 'nor)
   (gptel-make-preset 'code
     :description "code llm"
     :backend "chinese-skynet"
@@ -186,7 +196,11 @@
     :context '("/data/org/here-be-dragons/work/llm/20261124165149-llm_pro_work_presets.org")))
 
 (use-package gptel-quick
-  :after gptel)
+  :after gptel
+  :demand t
+  :custom
+  (gptel-quick-backend skynet/nor-backend)
+  (gptel-quick-model 'nor))
 
 (use-package gptel-agent
   :demand t
