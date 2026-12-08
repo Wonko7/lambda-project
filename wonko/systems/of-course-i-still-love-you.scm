@@ -172,8 +172,25 @@
                      "--top-p" "0.95"
                      "--top-k" "64")
                #:directory "/code/llms"))
+     (stop #~(make-kill-destructor)))
+   (shepherd-service
+     (provision '(skynet-nor))
+     (requirement '(user-processes udev networking file-systems)) ;; FIXME: could wait for wan, or local net? 192 eth0 addr not ready when this is initially started.
+     (documentation "start skynet llm")
+     (start #~(make-forkexec-constructor
+               (list (string-append #$llama-cpp "/bin/llama-server")
+                     "--host" "0"
+                     "--port" "6062"
+                     "--model"
+                     "unsloth/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-UD-Q8_K_XL.gguf"
+                     "--mmproj" "unsloth/gemma-4-26B-A4B-it-GGUF/mmproj-BF16.gguf"
+                     "-c" "65536"
+                     "--temp" "1.0"
+                     "--top-p" "0.95"
+                     "--top-k" "64"
+                     "--reasoning" "off")
+               #:directory "/code/llms"))
      (stop #~(make-kill-destructor)))))
-
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; public facing services network config:
 
