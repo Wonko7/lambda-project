@@ -195,8 +195,10 @@
     :description "adds professional context"
     :context '("/data/org/here-be-dragons/work/llm/20261124165149-llm_pro_work_presets.org")))
 
+(use-package posframe)
+
 (use-package gptel-quick
-  :after gptel
+  :after (gptel posframe)
   :demand t
   :custom
   (gptel-quick-backend skynet/nor-backend)
