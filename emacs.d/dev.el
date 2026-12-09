@@ -223,6 +223,9 @@
                                     (server :default "localhost")
                                     (port :default 3000))))
 
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; tex
+
 (use-package tex
   :demand t
   :config
