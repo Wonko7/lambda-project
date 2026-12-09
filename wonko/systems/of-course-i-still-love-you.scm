@@ -165,48 +165,45 @@
                      "--host" "0"
                      "--port" "6060"
                      "--device" "Vulkan0"
-                     "--model"
-                     "unsloth/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-UD-Q8_K_XL.gguf"
-                     "--mmproj" "unsloth/gemma-4-26B-A4B-it-GGUF/mmproj-BF16.gguf"
-                     "-c" "131072"
-                     "--temp" "1.0"
-                     "--top-p" "0.95"
-                     "--top-k" "64")
-               #:directory "/code/llms"))
-     (stop #~(make-kill-destructor)))
-   (shepherd-service
-     (provision '(skynet-china))
-     (requirement '(user-processes udev networking file-systems)) ;; FIXME: could wait for wan, or local net? 192 eth0 addr not ready when this is initially started.
-     (documentation "start skynet llm")
-     (start #~(make-forkexec-constructor
-               (list (string-append #$llama-cpp "/bin/llama-server")
-                     "--host" "0"
-                     "--port" "6061"
-                     "--device" "Vulkan0"
-                     "--model"
-                     "unsloth/Qwen3.8-Flash-Next-GGUF/UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf"
-                     "--ple" "unsloth/Qwen3.8-Flash-Next-GGUF/engram/Qwen3.8-Flash-Next-engram-Q8_0.gguf_file")
-               #:directory "/code/llms"))
-     (stop #~(make-kill-destructor)))
-   (shepherd-service
-     (provision '(skynet-nor))
-     (requirement '(user-processes udev networking file-systems)) ;; FIXME: could wait for wan, or local net? 192 eth0 addr not ready when this is initially started.
-     (documentation "start skynet llm")
-     (start #~(make-forkexec-constructor
-               (list (string-append #$llama-cpp "/bin/llama-server")
-                     "--host" "0"
-                     "--port" "6062"
-                     "--device" "Vulkan0"
-                     "--model"
-                     "unsloth/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-UD-Q8_K_XL.gguf"
-                     "--mmproj" "unsloth/gemma-4-26B-A4B-it-GGUF/mmproj-BF16.gguf"
-                     "-c" "131072"
-                     "--temp" "1.0"
-                     "--top-p" "0.95"
-                     "--top-k" "64"
-                     "--reasoning" "off")
+                     "--models-max" "1"
+                     "--models-dir" "/code/llms"
+                     "--models-preset"
+                     #$(mixed-text-file
+                        "das-model.ini"
+                        "[*]" "\n"
+                        "ctx-size = 131072" "\n" "\n"
+
+                        "[default]" "\n"
+                        "model = unsloth/gemma-4-26B-A4B-it-GGUF/"
+                        "gemma-4-26B-A4B-it-UD-Q8_K_XL.gguf" "\n"
+                        "mmproj = unsloth/gemma-4-26B-A4B-it-GGUF/mmproj-BF16.gguf" "\n"
+                        "temp = 1.0"	"\n"
+                        "top-p = 0.95"	"\n"
+                        "top-k = 64"	"\n" "\n"
+
+                        "[nor]" "\n"
+                        "model = unsloth/gemma-4-26B-A4B-it-GGUF/"
+                        "gemma-4-26B-A4B-it-UD-Q8_K_XL.gguf" "\n"
+                        "mmproj = unsloth/gemma-4-26B-A4B-it-GGUF/mmproj-BF16.gguf" "\n"
+                        "reasoning = off" "\n" "\n"
+                        "temp = 1.0"	"\n"
+                        "top-p = 0.95"	"\n"
+                        "top-k = 64"	"\n"
+
+                        "[code]" "\n"
+                        "model = unsloth/Qwen3.8-Flash-Next-GGUF/UD-Q4_K_XL/"
+                        "Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf" "\n"
+                        "ple = unsloth/Qwen3.8-Flash-Next-GGUF/engram/"
+                        "Qwen3.8-Flash-Next-engram-Q8_0.gguf_file" "\n"))
+               #:user "wonko"
+               #:environment-variables
+               (cons* (string-append
+                       "VK_ICD_FILENAMES=/run/current-system/profile"
+                       "/share/vulkan/icd.d/radeon_icd.x86_64.json")
+                      (environ))
                #:directory "/code/llms"))
      (stop #~(make-kill-destructor)))))
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; public facing services network config:
 

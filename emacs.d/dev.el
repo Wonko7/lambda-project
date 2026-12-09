@@ -145,7 +145,7 @@
   :custom
   (gptel-org-convert-response t)
   (gptel-default-mode #'org-mode)
-  (gptel-model 'lol)
+  (gptel-model 'default)
 
   :demand t
   :config
@@ -156,24 +156,9 @@
           :stream t
           :protocol "http"
           :host "of-course-i-still-love-you.star-fleet.local:6060"
-          :models '(lol)))
-  (setq skynet/chinese-backend
-        (gptel-make-openai "chinese-skynet"
-          :stream t
-          :protocol "http"
-          :host "of-course-i-still-love-you.star-fleet.local:6061"
-          :models '(code)))
-  (setq skynet/nor-backend
-        (gptel-make-openai "skynet-nor"
-          :stream t
-          :protocol "http"
-          :host "of-course-i-still-love-you.star-fleet.local:6062"
-          :models '(nor)))
+          :models '(default nor code)))
   (general-evil-define-key '(normal insert) gptel-mode-map
-    "C-c C-c" #'gptel-send)
-  (general-evil-define-key '(normal) gptel-mode-map
-    :prefix "RET"
-    "RET" #'gptel-send))
+    "C-c C-c" #'gptel-send))
 
 (use-package gptel-annotate
   :demand t
@@ -185,23 +170,24 @@
   :config
   (gptel-make-preset 'nor
     :description "No reasoning"
-    :backend "skynet-nor"
+    :backend "skynet"
     :model 'nor)
   (gptel-make-preset 'code
     :description "code llm"
-    :backend "chinese-skynet"
+    :backend "skynet"
     :model 'code)
   (gptel-make-preset 'pro
     :description "adds professional context"
     :context '("/data/org/here-be-dragons/work/llm/20261124165149-llm_pro_work_presets.org")))
 
-(use-package posframe)
+(use-package posframe ;; should go in fancy but I'm only using this w/ gptel-quick.
+  :demand t)
 
 (use-package gptel-quick
   :after (gptel posframe)
   :demand t
   :custom
-  (gptel-quick-backend skynet/nor-backend)
+  (gptel-quick-backend gptel-backend)
   (gptel-quick-model 'nor))
 
 (use-package gptel-agent
