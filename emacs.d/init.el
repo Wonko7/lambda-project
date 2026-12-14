@@ -21,6 +21,14 @@
 (require 'conf/keys  "~/.emacs.d/keys.el") ;; if init fails, at least bindings work
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; org info that will be used in config:
+
+(let ((org-init "/data/org/emacs/init.el"))
+  (if (file-readable-p org-init)
+      (load-file org-init) ;; used by dev, ws, comms & org.
+    (setq my/ement-ws-init '("i" "hate" "sand"))))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; emacs general config:
 
 (require 'savehist)

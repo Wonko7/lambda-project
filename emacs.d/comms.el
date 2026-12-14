@@ -1,14 +1,5 @@
 ;;; comms.el  -*- lexical-binding: t; -*-
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;; prelude, load some definitions:
-
-(let ((comms "/data/org/emacs/comms.el")) ;; this sets gnus-topic-alist & friends
-  (if (file-readable-p comms)
-      (load-file comms)
-    (setq my/ement-ws-init '("i" "hate" "sand"))
-    ))
-
 (use-package ement
   :commands (my/ement-init)
   :hook

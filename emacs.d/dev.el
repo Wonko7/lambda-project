@@ -176,9 +176,7 @@
     :description "code llm"
     :backend "skynet"
     :model 'code)
-  (gptel-make-preset 'pro
-    :description "adds professional context"
-    :context '("/data/org/here-be-dragons/work/llm/20261124165149-llm_pro_work_presets.org")))
+  (org/gptel-presets))
 
 (use-package posframe ;; should go in fancy but I'm only using this w/ gptel-quick.
   :demand t)
